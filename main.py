@@ -8,8 +8,9 @@ total wrongness, one instruction.
 Running this file writes that line to entry.txt inside the folder
 named by MAKEFUN_OUTPUT_DIR (or /output when unset). Gates run
 first: non-empty, exactly one line, at most 280 UTF-8 bytes, and
-exactly one sentence (a single full stop, at the end). No
-network, no randomness: every run is byte-identical.
+exactly one sentence (a single full stop, at the end, with no
+other sentence-ending punctuation anywhere). No network, no
+randomness: every run is byte-identical.
 """
 
 import os
@@ -32,6 +33,8 @@ def check_gates(line: str) -> str | None:
         return f"the entry exceeds the {MAX_BYTES}-byte cap"
     if not line.endswith(".") or line.count(".") != 1:
         return "the entry must be exactly one sentence ending in a full stop"
+    if any(mark in line for mark in ("!", "?", "…")):
+        return "no sentence-ending punctuation besides the final full stop"
     return None
 
 
